@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>คู่มือผู้ปกครอง — Academic Backoffice</title>
+<style>
+  :root{
+    --bg:#f7f8fb; --card:#ffffff; --ink:#1e2430; --sub:#5b6472;
+    --line:#e3e7ee; --brand:#2f3bb5; --brand-weak:#eef0fb;
+    --ok:#1b7a43; --ok-bg:#e8f6ee; --warn:#9a6400; --warn-bg:#fff6e0;
+    --step-bg:#2f3bb5; --slot:#f4f6fb; --slot-line:#c5cde0;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Noto Sans Thai","Thonburi",-apple-system,sans-serif;
+    line-height:1.65;
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:32px 20px 80px}
+  header.hero{
+    background:var(--card); border:1px solid var(--line);
+    display:flex; align-items:center; gap:24px;
+    border-radius:16px; padding:32px 36px; margin-bottom:28px;
+  }
+  header.hero img.logo{flex:none; width:72px; height:72px}
+  header.hero h1{margin:0 0 8px; font-size:1.9rem; color:var(--ink)}
+  header.hero p{margin:0; color:var(--sub); font-size:1rem}
+  .meta-bar{
+    display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;
+  }
+  .meta-bar span{
+    background:var(--brand-weak); border:1px solid var(--line); color:var(--brand);
+    padding:4px 12px; border-radius:999px; font-size:.82rem;
+  }
+  nav.toc{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:20px 24px; margin-bottom:28px;
+  }
+  nav.toc h2{margin-top:0; font-size:1.05rem; color:var(--brand)}
+  nav.toc ol{list-style:none; margin:0; padding:0; columns:2; column-gap:28px}
+  nav.toc li{margin-bottom:6px; break-inside:avoid; display:flex; align-items:center; gap:8px}
+  nav.toc a{color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:8px}
+  nav.toc a:hover{color:var(--brand); text-decoration:underline}
+  nav.toc .stepnum{width:24px; height:24px; font-size:.78rem}
+  section{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:28px 30px; margin-bottom:24px;
+  }
+  section h2{
+    display:flex; align-items:center; gap:12px;
+    font-size:1.3rem; margin-top:0; color:var(--ink);
+  }
+  .stepnum{
+    flex:none; width:34px; height:34px; border-radius:50%;
+    background:var(--step-bg); color:#fff; display:flex; align-items:center;
+    justify-content:center; font-weight:700; font-size:.95rem;
+  }
+  h3.sub{font-size:1.05rem; margin:22px 0 8px; color:var(--brand)}
+  h4.sub2{font-size:.98rem; margin:16px 0 6px; color:var(--ink)}
+  p{color:var(--ink)}
+  .note{
+    background:var(--brand-weak); border-left:4px solid var(--brand);
+    padding:10px 16px; border-radius:6px; font-size:.92rem; margin:14px 0;
+  }
+  .warn{
+    background:var(--warn-bg); border-left:4px solid var(--warn);
+    padding:10px 16px; border-radius:6px; font-size:.92rem; margin:14px 0;
+  }
+  .ok{
+    background:var(--ok-bg); border-left:4px solid var(--ok);
+    padding:10px 16px; border-radius:6px; font-size:.92rem; margin:14px 0;
+  }
+  figure{margin:18px 0}
+  figure img{
+    width:100%; display:block; border-radius:10px; border:1px solid var(--line);
+    box-shadow:0 2px 10px rgba(20,25,50,.06);
+  }
+  figcaption{
+    font-size:.85rem; color:var(--sub); margin-top:6px; text-align:center;
+  }
+  .shot{margin:16px 0 8px}
+  .shot-box{
+    min-height:140px; border:2px dashed var(--slot-line); border-radius:10px;
+    background:var(--slot); color:var(--sub);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:6px; padding:22px 16px; text-align:center;
+  }
+  .shot-box b{color:var(--brand); font-size:.95rem}
+  .shot-box span{font-size:.82rem}
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:.92rem}
+  th,td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top}
+  th{background:#f1f3fa}
+  code{
+    background:#eef0f6; padding:1px 6px; border-radius:4px; font-size:.88em;
+  }
+  .badge{
+    display:inline-block; padding:2px 9px; border-radius:999px; font-size:.75rem;
+    font-weight:600; margin-right:4px;
+  }
+  .b-role{background:#e7ecff; color:#2f3bb5}
+  table.rolegrid{font-size:.82rem}
+  table.rolegrid th,table.rolegrid td{padding:6px 7px}
+  table.rolegrid th.rolehead{text-align:center; white-space:nowrap}
+  table.rolegrid td.y{color:var(--ok); font-weight:700; text-align:center}
+  table.rolegrid td.n{color:#c7cbd6; text-align:center}
+  table.rolegrid td.menu{white-space:nowrap}
+  table.rolegrid tr.grouphead td{background:#f1f3fa; font-weight:700; color:var(--brand)}
+  .flow{
+    display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:16px 0;
+    font-size:.88rem;
+  }
+  .flow span{
+    background:#f1f3fa; border:1px solid var(--line); padding:6px 12px;
+    border-radius:8px; white-space:nowrap;
+  }
+  .flow .arrow{color:var(--sub); font-weight:700}
+  footer{text-align:center; color:var(--sub); font-size:.85rem; margin-top:40px}
+  a.back{font-size:.82rem; color:var(--brand); text-decoration:none}
+  #backToSection{
+    display:none; position:fixed; right:24px; bottom:24px; z-index:50;
+    align-items:center; gap:6px; background:var(--step-bg); color:#fff;
+    padding:10px 16px; border-radius:999px; font-size:.82rem; font-weight:600;
+    text-decoration:none; box-shadow:0 4px 14px rgba(20,25,50,.18); border:none;
+  }
+  #backToSection:hover{opacity:.9}
+  ul.compact, ol.compact{margin:8px 0 12px; padding-left:1.3em}
+  ul.compact li, ol.compact li{margin-bottom:4px}
+  td.btn{white-space:nowrap; font-weight:600}
+</style>
+</head>
+
+<body>
+<div class="wrap" id="top">
+
+<header class="hero">
+  <img class="logo" src="images/brand/schoolsync-logo.png" alt="School Sync">
+  <div>
+    <h1>คู่มือผู้ปกครอง — ระบบวิชาการ (Academic Backoffice)</h1>
+    <p>ยังไม่มีเนื้อหา — ระบบ schoolsync-academic-bo ที่คู่มือชุดนี้ครอบคลุมไม่มีบทบาทผู้ปกครองโดยตรง (ผู้ปกครองรับผลการเรียน/ข้อมูลผ่านระบบอื่น) หน้านี้เป็นที่เตรียมไว้ รอใส่เนื้อหาจริงภายหลัง</p>
+    <div class="meta-bar">
+      <span>บทบาท: ผู้ปกครอง</span>
+      <span>สถานะ: รอเนื้อหา</span>
+    </div>
+  </div>
+</header>
+
+<p><a class="back" href="index.html">← กลับหน้ารวมคู่มือทุกบทบาท</a></p>
+
+<section id="placeholder">
+  <h2><span class="stepnum">?</span>ยังไม่มีเนื้อหา</h2>
+  <div class="warn">หน้านี้ยังเป็นที่ว่าง รอเนื้อหาคู่มือผู้ปกครองจริงมาใส่ภายหลัง</div>
+</section>
+
+<footer>
+  <p>คู่มือระบบวิชาการ — ครบทุกเมนู ทุกการกระทำ และทุกปุ่มที่เปิดใช้</p>
+  <a class="back" href="index.html">← กลับหน้ารวมคู่มือทุกบทบาท</a>
+</footer>
+
+</div>
+</body>
+</html>
