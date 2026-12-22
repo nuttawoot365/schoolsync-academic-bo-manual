@@ -116,6 +116,13 @@
   .flow .arrow{color:var(--sub); font-weight:700}
   footer{text-align:center; color:var(--sub); font-size:.85rem; margin-top:40px}
   a.back{font-size:.82rem; color:var(--brand); text-decoration:none}
+  #backToSection{
+    display:none; position:fixed; right:24px; bottom:24px; z-index:50;
+    align-items:center; gap:6px; background:var(--step-bg); color:#fff;
+    padding:10px 16px; border-radius:999px; font-size:.82rem; font-weight:600;
+    text-decoration:none; box-shadow:0 4px 14px rgba(20,25,50,.18); border:none;
+  }
+  #backToSection:hover{opacity:.9}
   ul.compact, ol.compact{margin:8px 0 12px; padding-left:1.3em}
   ul.compact li, ol.compact li{margin-bottom:4px}
   td.btn{white-space:nowrap; font-weight:600}
@@ -1561,6 +1568,35 @@
   <a class="back" href="#top">กลับขึ้นด้านบน ↑</a>
 </footer>
 
+
+<button id="backToSection" type="button">↑ กลับหัวข้อหลัก</button>
+
 </div>
+<script>
+(function () {
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+  var btn = document.getElementById('backToSection');
+  if (!sections.length || !btn) return;
+
+  function currentSection() {
+    var current = sections[0];
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= 80) current = sections[i];
+    }
+    return current;
+  }
+
+  function update() {
+    btn.style.display = window.scrollY > 300 ? 'flex' : 'none';
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  btn.addEventListener('click', function () {
+    var h2 = currentSection().querySelector('h2');
+    if (h2) h2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  update();
+})();
+</script>
 </body>
 </html>
