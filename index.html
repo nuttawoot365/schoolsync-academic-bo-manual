@@ -37,10 +37,11 @@
     padding:20px 24px; margin-bottom:28px;
   }
   nav.toc h2{margin-top:0; font-size:1.05rem; color:var(--brand)}
-  nav.toc ol{margin:0; padding-left:1.3em; columns:2; column-gap:28px}
-  nav.toc li{margin-bottom:6px; break-inside:avoid}
-  nav.toc a{color:var(--ink); text-decoration:none}
+  nav.toc ol{list-style:none; margin:0; padding:0; columns:2; column-gap:28px}
+  nav.toc li{margin-bottom:6px; break-inside:avoid; display:flex; align-items:center; gap:8px}
+  nav.toc a{color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:8px}
   nav.toc a:hover{color:var(--brand); text-decoration:underline}
+  nav.toc .stepnum{width:24px; height:24px; font-size:.78rem}
   section{
     background:var(--card); border:1px solid var(--line); border-radius:14px;
     padding:28px 30px; margin-bottom:24px;
@@ -138,23 +139,23 @@
 <nav class="toc">
   <h2>สารบัญ</h2>
   <ol>
-    <li><a href="#step0">เข้าสู่ระบบ แถบด้านบน และเลือกโรงเรียน</a></li>
-    <li><a href="#overview">ภาพรวม: บทบาทผู้ใช้และลำดับงาน</a></li>
-    <li><a href="#menus">แผนที่เมนูทั้งหมด</a></li>
-    <li><a href="#dash">แดชบอร์ดและสถานะข้อมูล</a></li>
-    <li><a href="#step1">ตั้งค่าระบบ</a></li>
-    <li><a href="#students">จัดการข้อมูลนักเรียน</a></li>
-    <li><a href="#step3">ระบบจัดการหลักสูตร</a></li>
-    <li><a href="#step4">บันทึกคะแนนและตัดเกรด</a></li>
-    <li><a href="#step5">ปิดภาคเรียนและส่งผลการเรียน</a></li>
-    <li><a href="#reports">รายงานระบบจัดการหลักสูตร</a></li>
-    <li><a href="#step6">พิมพ์เอกสาร ปพ. และเอกสารที่เกี่ยวข้อง</a></li>
-    <li><a href="#att-class">ระบบเช็กชื่อรายห้องเรียน</a></li>
-    <li><a href="#att-subject">ระบบเช็กเข้าเรียนรายวิชา</a></li>
-    <li><a href="#regis">ส่งออกข้อมูล สช. / Regis</a></li>
-    <li><a href="#visit">เยี่ยมบ้านนักเรียน</a></li>
-    <li><a href="#users">จัดการผู้ใช้งาน</a></li>
-    <li><a href="#appendix">ภาคผนวก: ใบ ปพ. เมนูที่ซ่อน และข้อจำกัด</a></li>
+    <li><a href="#step0"><span class="stepnum">0</span>เข้าสู่ระบบ แถบด้านบน และเลือกโรงเรียน</a></li>
+    <li><a href="#overview"><span class="stepnum">i</span>ภาพรวม: บทบาทผู้ใช้และลำดับงาน</a></li>
+    <li><a href="#menus"><span class="stepnum">☰</span>แผนที่เมนูทั้งหมด</a></li>
+    <li><a href="#dash"><span class="stepnum">D</span>แดชบอร์ดและสถานะข้อมูล</a></li>
+    <li><a href="#step1"><span class="stepnum">1</span>ตั้งค่าระบบ</a></li>
+    <li><a href="#students"><span class="stepnum">2</span>จัดการข้อมูลนักเรียน</a></li>
+    <li><a href="#step3"><span class="stepnum">3</span>ระบบจัดการหลักสูตร</a></li>
+    <li><a href="#step4"><span class="stepnum">4</span>บันทึกคะแนนและตัดเกรด</a></li>
+    <li><a href="#step5"><span class="stepnum">5</span>ปิดภาคเรียนและส่งผลการเรียน</a></li>
+    <li><a href="#reports"><span class="stepnum">R</span>รายงานระบบจัดการหลักสูตร</a></li>
+    <li><a href="#step6"><span class="stepnum">6</span>พิมพ์เอกสาร ปพ. และเอกสารที่เกี่ยวข้อง</a></li>
+    <li><a href="#att-class"><span class="stepnum">7</span>ระบบเช็กชื่อรายห้องเรียน</a></li>
+    <li><a href="#att-subject"><span class="stepnum">8</span>ระบบเช็กเข้าเรียนรายวิชา</a></li>
+    <li><a href="#regis"><span class="stepnum">9</span>ส่งออกข้อมูล สช. / Regis</a></li>
+    <li><a href="#visit"><span class="stepnum">10</span>เยี่ยมบ้านนักเรียน</a></li>
+    <li><a href="#users"><span class="stepnum">11</span>จัดการผู้ใช้งาน</a></li>
+    <li><a href="#appendix"><span class="stepnum">+</span>ภาคผนวก: ใบ ปพ. เมนูที่ซ่อน และข้อจำกัด</a></li>
   </ol>
 </nav>
 
